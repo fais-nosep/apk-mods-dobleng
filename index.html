@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dobleng APK Mods - Download di Browser</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #0ea5e9;
+            margin: 0 auto 20px;
+            background-color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #0ea5e9, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            min-width: 200px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: #0ea5e9;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            color: #0ea5e9;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .apk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .apk-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .apk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: #0ea5e9;
+        }
+        
+        .apk-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+        }
+        
+        .apk-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        .apk-name {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+        }
+        
+        .apk-version {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+        
+        .apk-desc {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+        
+        .apk-size {
+            font-size: 13px;
+            color: #0ea5e9;
+            margin-bottom: 15px;
+            padding: 5px 12px;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.4);
+        }
+        
+        .download-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        
+        .download-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .last-download {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .warning-box {
+            background: rgba(234, 179, 8, 0.15);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: #fbbf24;
+            line-height: 1.6;
+        }
+        
+        .warning-box strong {
+            color: #f59e0b;
+        }
+        
+        .info-box {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: #7dd3fc;
+            line-height: 1.6;
+        }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            border-color: #0ea5e9;
+        }
+        
+        .category-btn:hover {
+            border-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            transform: translateX(500px);
+            transition: transform 0.5s;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification i {
+            font-size: 24px;
+        }
+        
+        .real-time-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 12px;
+            color: #0ea5e9;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .admin-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        @media (max-width: 768px) {
+            .apk-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .stats-container {
+                gap: 15px;
+            }
+            
+            .stat-box {
+                min-width: 150px;
+                padding: 20px;
+            }
+            
+            .stat-value {
+                font-size: 36px;
+            }
+            
+            .real-time-counter {
+                position: static;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="real-time-counter">
+            <i class="fas fa-eye"></i> <span id="currentViewers">0</span> sedang online
+        </div>
+        
+        <div class="header">
+            <div class="avatar">
+                <i class="fas fa-download"></i>
+            </div>
+            <h1 class="title">Dobleng APK Mods</h1>
+            <p class="subtitle">Download APK Mod Premium Gratis di Browser</p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-value" id="totalViews">0</div>
+                <div class="stat-label">Total Pengunjung</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="totalDownloads">0</div>
+                <div class="stat-label">Total Download</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="todayViews">0</div>
+                <div class="stat-label">Pengunjung Hari Ini</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="activeUsers">0</div>
+                <div class="stat-label">Pengguna Aktif</div>
+            </div>
+        </div>
+        
+        <div class="warning-box">
+            <i class="fas fa-exclamation-triangle"></i> 
+            <strong>PERHATIAN:</strong> Semua link akan membuka halaman MediaFire di tab baru. Download APK melalui browser, lalu instal manual di perangkat Anda.
+        </div>
+        
+        <div class="categories">
+            <button class="category-btn active" data-category="all">Semua APK (<span id="totalApksCount">0</span>)</button>
+            <button class="category-btn" data-category="streaming">Streaming & Hiburan</button>
+            <button class="category-btn" data-category="ai">AI & Fotografi</button>
+            <button class="category-btn" data-category="tools">Tools & Utility</button>
+            <button class="category-btn" data-category="social">Social Media</button>
+            <button class="category-btn" data-category="game">Game</button>
+        </div>
+        
+        <div class="apk-grid" id="apkGrid">
+            <!-- APK cards will be populated by JavaScript -->
+        </div>
+        
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i> 
+            <strong>CATATAN:</strong> Setiap klik tombol download akan membuka halaman MediaFire di tab/window baru. Anda perlu menunggu 5 detik dan klik tombol download di MediaFire untuk mendapatkan file APK.
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-download"></i>
+        <div>
+            <strong id="notifTitle">Download Dimulai</strong>
+            <div id="notifMessage">Membuka MediaFire...</div>
+        </div>
+    </div>
+
+    <script>
+        // Key untuk localStorage
+        const APK_DATA_KEY = 'dobleng_apk_data';
+        const STATS_KEY = 'dobleng_stats_data';
+        const USERS_ONLINE_KEY = 'dobleng_online_users';
+        
+        // Inisialisasi data
+        let apkData = [];
+        let stats = {
+            totalViews: 0,
+            totalDownloads: 0,
+            todayViews: 0,
+            todayDate: null,
+            apkStats: {}
+        };
+        let onlineUsers = 0;
+        let currentUserId = null;
+        
+        // Load data dari localStorage
+        function loadData() {
+            // Load APK data
+            const savedApks = localStorage.getItem(APK_DATA_KEY);
+            if (savedApks) {
+                apkData = JSON.parse(savedApks);
+            } else {
+                // Data default jika tidak ada
+                apkData = getDefaultApkData();
+                saveApkData();
+            }
+            
+            // Load stats
+            const savedStats = localStorage.getItem(STATS_KEY);
+            const today = new Date().toDateString();
+            
+            if (savedStats) {
+                stats = JSON.parse(savedStats);
+                
+                // Reset today's views jika beda hari
+                if (stats.todayDate !== today) {
+                    stats.todayViews = 0;
+                    stats.todayDate = today;
+                }
+            } else {
+                stats.todayDate = today;
+            }
+            
+            // Tambah view
+            stats.totalViews++;
+            stats.todayViews++;
+            saveStats();
+            
+            // Inisialisasi online users
+            initOnlineUsers();
+        }
+        
+        // Data default APK
+        function getDefaultApkData() {
+            return [
+                {
+                    id: 1,
+                    name: "DramaBox Premium Mod",
+                    icon: "fas fa-film",
+                    iconColor: "#f43f5e",
+                    url: "https://www.mediafire.com/file/jyftcx6wxwjpvpv/DramaBox_Premium_v4.7.0_%2528SFILE.MOBI%2529.apk/file",
+                    size: "85 MB",
+                    version: "v4.7.0",
+                    category: "streaming",
+                    description: "Tanpa iklan, semua drama premium terbuka, download episode",
+                    downloads: 0,
+                    lastDownload: null,
+                    status: "active",
+                    addedBy: "admin",
+                    addedDate: new Date().toISOString(),
+                    featured: true
+                },
+                {
+                    id: 2,
+                    name: "Grok Premium Mod",
+                    icon: "fas fa-robot",
+                    iconColor: "#10b981",
+                    url: "https://www.mediafire.com/file/tykyz468xj9f3jq/Grok_Premium_New_Update_Exclusive_Arm64-v8a_-_Armeabi-v7a_No_Ads_Fixed_1.0.82-release.02_%2528SFILE.MOBI%2529.apk/file",
+                    size: "92 MB",
+                    version: "v1.0.82",
+                    category: "ai",
+                    description: "AI chatbot premium tanpa batas, tanpa iklan, semua fitur",
+                    downloads: 0,
+                    lastDownload: null,
+                    status: "active",
+                    addedBy: "admin",
+                    addedDate: new Date().toISOString(),
+                    featured: true
+                }
+            ];
+        }
+        
+        // Save APK data
+        function saveApkData() {
+            localStorage.setItem(APK_DATA_KEY, JSON.stringify(apkData));
+        }
+        
+        // Save stats
+        function saveStats() {
+            localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+        }
+        
+        // Inisialisasi online users
+        function initOnlineUsers() {
+            currentUserId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            
+            let onlineUsersData = JSON.parse(localStorage.getItem(USERS_ONLINE_KEY)) || [];
+            const now = Date.now();
+            
+            // Hapus user yang offline
+            onlineUsersData = onlineUsersData.filter(user => now - user.lastSeen < 5 * 60 * 1000);
+            
+            // Tambah user baru
+            onlineUsersData.push({
+                id: currentUserId,
+                lastSeen: now
+            });
+            
+            onlineUsers = onlineUsersData.length;
+            localStorage.setItem(USERS_ONLINE_KEY, JSON.stringify(onlineUsersData));
+            
+            // Update UI
+            updateStatsUI();
+        }
+        
+        // Update online status
+        function updateOnlineStatus() {
+            let onlineUsersData = JSON.parse(localStorage.getItem(USERS_ONLINE_KEY)) || [];
+            const now = Date.now();
+            
+            onlineUsersData = onlineUsersData.map(user => {
+                if (user.id === currentUserId) {
+                    return { ...user, lastSeen: now };
+                }
+                return user;
+            }).filter(user => now - user.lastSeen < 5 * 60 * 1000);
+            
+            onlineUsers = onlineUsersData.length;
+            localStorage.setItem(USERS_ONLINE_KEY, JSON.stringify(onlineUsersData));
+            
+            updateStatsUI();
+        }
+        
+        // Update stats UI
+        function updateStatsUI() {
+            document.getElementById('totalViews').textContent = formatNumber(stats.totalViews);
+            document.getElementById('totalDownloads').textContent = formatNumber(stats.totalDownloads);
+            document.getElementById('todayViews').textContent = formatNumber(stats.todayViews);
+            document.getElementById('activeUsers').textContent = formatNumber(onlineUsers);
+            document.getElementById('currentViewers').textContent = onlineUsers;
+            document.getElementById('totalApksCount').textContent = apkData.filter(apk => apk.status === 'active').length;
+        }
+        
+        // Format number
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num;
+        }
+        
+        // Render APK cards
+        function renderApkCards(filter = 'all') {
+            const apkGrid = document.getElementById('apkGrid');
+            const activeApks = apkData.filter(apk => apk.status === 'active');
+            
+            let filteredApks = filter === 'all' 
+                ? activeApks 
+                : activeApks.filter(apk => apk.category === filter);
+            
+            // Sort: featured first, then by downloads
+            filteredApks.sort((a, b) => {
+                if (a.featured && !b.featured) return -1;
+                if (!a.featured && b.featured) return 1;
+                return b.downloads - a.downloads;
+            });
+            
+            let html = '';
+            
+            filteredApks.forEach(apk => {
+                const apkStat = stats.apkStats?.[apk.id] || { downloads: apk.downloads || 0, lastDownload: apk.lastDownload };
+                
+                let lastDownloadText = 'Belum pernah';
+                if (apkStat.lastDownload) {
+                    const lastDate = new Date(apkStat.lastDownload);
+                    const now = new Date();
+                    const diffHours = Math.floor((now - lastDate) / (1000 * 60 * 60));
+                    
+                    if (diffHours < 1) lastDownloadText = 'Baru saja';
+                    else if (diffHours < 24) lastDownloadText = `${diffHours} jam lalu`;
+                    else lastDownloadText = `${Math.floor(diffHours / 24)} hari lalu`;
+                }
+                
+                html += `
+                    <div class="apk-card" data-id="${apk.id}" data-category="${apk.category}">
+                        ${apk.featured ? '<div class="admin-badge">FEATURED</div>' : ''}
+                        <div class="apk-icon" style="background: ${apk.iconColor}">
+                            <i class="${apk.icon}"></i>
+                        </div>
+                        <div class="apk-name">${apk.name}</div>
+                        <div class="apk-version">${apk.version} ${apk.url.includes('.zip') ? '(ZIP File)' : ''}</div>
+                        <div class="apk-desc">${apk.description}</div>
+                        <div class="apk-size">${apk.size}</div>
+                        <button class="btn-download" data-id="${apk.id}">
+                            <i class="fas fa-external-link-alt"></i> Download di MediaFire
+                        </button>
+                        <div class="download-stats">
+                            <div class="download-count">
+                                <i class="fas fa-download"></i> ${apkStat.downloads || 0}x diunduh
+                            </div>
+                            <div class="last-download">
+                                <i class="fas fa-clock"></i> ${lastDownloadText}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            apkGrid.innerHTML = html || '<div class="no-apk-message" style="grid-column: 1/-1; text-align: center; padding: 50px; color: #94a3b8;">Belum ada APK yang tersedia</div>';
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    renderApkCards(category);
+                });
+            });
+            
+            // Download buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.btn-download')) {
+                    const btn = e.target.closest('.btn-download');
+                    const apkId = parseInt(btn.dataset.id);
+                    const apk = apkData.find(a => a.id === apkId);
+                    
+                    if (apk) {
+                        handleDownload(apk);
+                    }
+                }
+            });
+            
+            // Real-time update listener untuk data APK
+            window.addEventListener('storage', function(e) {
+                if (e.key === APK_DATA_KEY) {
+                    // APK data updated, reload dari localStorage
+                    const savedApks = localStorage.getItem(APK_DATA_KEY);
+                    if (savedApks) {
+                        apkData = JSON.parse(savedApks);
+                        renderApkCards(document.querySelector('.category-btn.active').dataset.category);
+                        updateStatsUI();
+                        showNotification("Update APK", "Daftar APK telah diperbarui");
+                    }
+                }
+            });
+        }
+        
+        // Handle download
+        function handleDownload(apk) {
+            // Update stats
+            stats.totalDownloads++;
+            
+            if (!stats.apkStats) stats.apkStats = {};
+            if (!stats.apkStats[apk.id]) {
+                stats.apkStats[apk.id] = { downloads: 0, lastDownload: null };
+            }
+            
+            stats.apkStats[apk.id].downloads++;
+            stats.apkStats[apk.id].lastDownload = new Date().toISOString();
+            
+            // Update APK data
+            const apkIndex = apkData.findIndex(a => a.id === apk.id);
+            if (apkIndex !== -1) {
+                apkData[apkIndex].downloads = (apkData[apkIndex].downloads || 0) + 1;
+                apkData[apkIndex].lastDownload = new Date().toISOString();
+                saveApkData();
+            }
+            
+            saveStats();
+            updateStatsUI();
+            
+            // Show notification
+            showNotification("Membuka MediaFire", `${apk.name} akan dibuka di tab baru`);
+            
+            // Open MediaFire in new tab
+            setTimeout(() => {
+                window.open(apk.url, '_blank', 'noopener,noreferrer');
+                
+                // Update UI
+                const apkCard = document.querySelector(`.apk-card[data-id="${apk.id}"]`);
+                if (apkCard) {
+                    const downloadCount = apkCard.querySelector('.download-count');
+                    const lastDownload = apkCard.querySelector('.last-download');
+                    
+                    if (downloadCount) {
+                        downloadCount.innerHTML = `<i class="fas fa-download"></i> ${stats.apkStats[apk.id].downloads}x diunduh`;
+                    }
+                    
+                    if (lastDownload) {
+                        lastDownload.innerHTML = `<i class="fas fa-clock"></i> Baru saja`;
+                    }
+                }
+            }, 1000);
+        }
+        
+        // Show notification
+        function showNotification(title, message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notifTitle').textContent = title;
+            document.getElementById('notifMessage').textContent = message;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            renderApkCards();
+            setupEventListeners();
+            
+            // Update online status setiap 30 detik
+            setInterval(updateOnlineStatus, 30000);
+            
+            // Simulasi perubahan online users
+            setInterval(() => {
+                if (Math.random() < 0.3) {
+                    const change = Math.random() < 0.5 ? 1 : -1;
+                    onlineUsers = Math.max(1, onlineUsers + change);
+                    updateStatsUI();
+                }
+            }, 10000);
+            
+            // Check for APK updates setiap 10 detik
+            setInterval(() => {
+                const savedApks = localStorage.getItem(APK_DATA_KEY);
+                if (savedApks) {
+                    const newApkData = JSON.parse(savedApks);
+                    if (JSON.stringify(newApkData) !== JSON.stringify(apkData)) {
+                        apkData = newApkData;
+                        renderApkCards(document.querySelector('.category-btn.active').dataset.category);
+                    }
+                }
+            }, 10000);
+            
+            // Welcome notification
+            setTimeout(() => {
+                showNotification("Selamat Datang", `Anda adalah pengunjung ke-${stats.totalViews} hari ini`);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
